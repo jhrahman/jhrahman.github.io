@@ -98,5 +98,11 @@ export function useBlogFilters() {
         safeRemoveItem(STORAGE_KEY);
     };
 
-    return { category, tag, search, setCategory, setTag, setSearch, clearCategory, clearTag, clearAll };
+    // Everything at once, including the search box, for the "no results" state.
+    const resetAll = () => {
+        setSearchParams(new URLSearchParams(), { replace: true });
+        safeRemoveItem(STORAGE_KEY);
+    };
+
+    return { category, tag, search, setCategory, setTag, setSearch, clearCategory, clearTag, clearAll, resetAll };
 }

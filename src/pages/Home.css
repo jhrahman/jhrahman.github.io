@@ -165,7 +165,7 @@
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--accent-primary);
+    color: var(--accent-text);
 }
 
 .hero-capabilities {
@@ -204,7 +204,7 @@
 }
 
 .hero-capability i {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-size: 0.85rem;
 }
 
@@ -215,11 +215,10 @@
 
 .hero-tagline {
     font-size: clamp(0.95rem, 1.8vw, 1.05rem);
-    color: var(--text-tertiary);
+    color: var(--text-secondary);
     max-width: 560px;
     margin: 0 auto 2.5rem;
     line-height: 1.7;
-    font-style: italic;
 }
 
 .hero-actions {
@@ -254,7 +253,7 @@
 }
 
 .hero-btn-secondary {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     border: 1px solid var(--accent-primary);
 }
 
@@ -361,7 +360,7 @@ a.social-link:focus-visible {
 
 .hero-scroll-cue:hover,
 .hero-scroll-cue:focus-visible {
-    color: var(--accent-primary);
+    color: var(--accent-text);
 }
 
 .hero-scroll-cue i {
@@ -416,7 +415,7 @@ a.social-link:focus-visible {
     gap: 0.5rem;
     min-height: 44px;
     padding: 0.4rem 0.25rem;
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-weight: 600;
     font-size: 0.95rem;
     text-decoration: none;
@@ -448,7 +447,7 @@ a.social-link:focus-visible {
     }
 
     .home-latest-grid {
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: 2rem;
     }
 }

@@ -1,20 +1,44 @@
 import { motion } from 'framer-motion';
-import { useState, FormEvent } from 'react';
+import { useState, useEffect, FormEvent } from 'react';
 import emailjs from '@emailjs/browser';
 import './Contact.css';
 
+const DRAFT_KEY = 'contact_draft';
+const emptyForm = { name: '', email: '', message: '' };
+
+// A half-written message survives a trip to another page (this tab only).
+const loadDraft = () => {
+    try {
+        return { ...emptyForm, ...JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? '{}') };
+    } catch {
+        return emptyForm;
+    }
+};
+
+const profiles = [
+    { icon: 'fab fa-linkedin-in', label: 'LinkedIn', url: 'https://www.linkedin.com/in/jhrahman/' },
+    { icon: 'fab fa-github', label: 'GitHub', url: 'https://github.com/jhrahman' },
+    { icon: 'fab fa-facebook-f', label: 'Facebook', url: 'https://www.facebook.com/jhrahman62/' },
+];
+
 const Contact = () => {
-    const [formData, setFormData] = useState({
-        name: '',
-        email: '',
-        message: ''
-    });
+    const [formData, setFormData] = useState(loadDraft);
+    // Hidden from people; bots that fill every field give themselves away.
+    const [trap, setTrap] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [showSuccess, setShowSuccess] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
 
+    useEffect(() => {
+        try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(formData)); } catch { /* storage blocked */ }
+    }, [formData]);
+
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
+        if (trap) {
+            setFormData(emptyForm);
+            return;
+        }
         setIsSubmitting(true);
         setErrorMessage('');
 
@@ -32,11 +56,11 @@ const Contact = () => {
             );
 
             setShowSuccess(true);
-            setFormData({ name: '', email: '', message: '' });
+            setFormData(emptyForm);
 
             setTimeout(() => {
                 setShowSuccess(false);
-            }, 3000);
+            }, 6000);
         } catch (error) {
             console.error('Error sending email:', error);
             setErrorMessage("Something went wrong and your message wasn't sent. Please try again in a moment.");
@@ -76,7 +100,7 @@ const Contact = () => {
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 0.3, duration: 0.6 }}
                 >
-                    Feel free to reach out for collaborations, opportunities, or just to say hello!
+                    Write to me about work, collaboration, or just to say hello.
                 </motion.p>
 
                 <motion.div
@@ -86,6 +110,17 @@ const Contact = () => {
                     transition={{ delay: 0.4, duration: 0.6 }}
                 >
                     <form className="contact-form glass-effect" onSubmit={handleSubmit}>
+                        <input
+                            type="text"
+                            name="company_website"
+                            className="form-trap"
+                            value={trap}
+                            onChange={(e) => setTrap(e.target.value)}
+                            tabIndex={-1}
+                            autoComplete="off"
+                            aria-hidden="true"
+                        />
+
                         <div className="form-group">
                             <label htmlFor="name">
                                 <i className="fas fa-user"></i> Your Name
@@ -97,7 +132,8 @@ const Contact = () => {
                                 value={formData.name}
                                 onChange={handleChange}
                                 required
-                                placeholder="John Doe"
+                                autoComplete="name"
+                                placeholder="Your name"
                             />
                         </div>
 
@@ -112,7 +148,8 @@ const Contact = () => {
                                 value={formData.email}
                                 onChange={handleChange}
                                 required
-                                placeholder="john@example.com"
+                                autoComplete="email"
+                                placeholder="you@company.com"
                             />
                         </div>
 
@@ -149,6 +186,21 @@ const Contact = () => {
                             )}
                         </motion.button>
                     </form>
+
+                    <aside className="contact-aside" aria-label="Other ways to reach me">
+                        <h2>Elsewhere</h2>
+                        <ul>
+                            {profiles.map((p) => (
+                                <li key={p.label}>
+                                    <a href={p.url} target="_blank" rel="noopener noreferrer">
+                                        <i className={p.icon} aria-hidden="true"></i>
+                                        {p.label}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                        <p>Based in Dhaka, Bangladesh (UTC+6).</p>
+                    </aside>
 
                     {showSuccess && (
                         <motion.div

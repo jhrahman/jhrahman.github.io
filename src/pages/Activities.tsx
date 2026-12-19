@@ -1,8 +1,18 @@
 import { motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import './Activities.css';
 
+type Group = 'testing' | 'apps' | 'other';
+
+const groups: { id: Group; label: string }[] = [
+    { id: 'testing', label: 'Testing and automation' },
+    { id: 'apps', label: 'Apps and tools' },
+    { id: 'other', label: 'Web and networking' },
+];
+
 interface Project {
+    group: Group;
     title: string;
     tech: string;
     demo: string;
@@ -18,6 +28,27 @@ const Activities = () => {
 
     const projects: Project[] = [
         {
+            group: 'apps',
+            title: 'Expat: Windows Habits on macOS',
+            tech: 'Swift, macOS, Menu Bar App, Accessibility API, Universal Binary',
+            demo: 'https://github.com/jhrahman/expat',
+            demoLabel: 'View on GitHub →',
+            image: `${import.meta.env.BASE_URL}images/expat-logo.png`,
+            description: 'Windows habits on macOS: hover to focus, window snapping, a window switcher and more.',
+            logoPreview: true
+        },
+        {
+            group: 'apps',
+            title: 'CaptureDeck: Screenshots and Screen Recording',
+            tech: 'Swift, macOS, Screen Recording, OCR, Menu Bar App',
+            demo: 'https://github.com/jhrahman/CaptureDeck',
+            demoLabel: 'View on GitHub →',
+            image: `${import.meta.env.BASE_URL}images/capturedeck-logo.svg`,
+            description: 'Native macOS app for screenshots, screen recording and annotation, with OCR and redaction. No account, no analytics.',
+            logoPreview: true
+        },
+        {
+            group: 'apps',
             title: 'TokenBar: Claude & Codex Usage Tracker',
             tech: 'Swift, SwiftUI, macOS, Menu Bar App, Usage Analytics',
             demo: 'https://github.com/jhrahman/TokenBar',
@@ -27,6 +58,7 @@ const Activities = () => {
             logoPreview: true
         },
         {
+            group: 'apps',
             title: 'Neurvo: Jira-Style Ticket Tracker',
             tech: 'Ruby on Rails, OpenProject, Kanban, Docker, Issue Tracking',
             demo: 'https://jhrahman.github.io/neurvo/',
@@ -36,15 +68,7 @@ const Activities = () => {
             logoPreview: true
         },
         {
-            title: 'HoverFocus: Hover to Focus for macOS',
-            tech: 'Swift, macOS, Accessibility API, Menu Bar App, Apple Silicon',
-            demo: 'https://github.com/jhrahman/HoverFocus',
-            demoLabel: 'View on GitHub →',
-            image: `${import.meta.env.BASE_URL}images/hoverfocus-logo.png`,
-            description: 'Menu bar app that focuses the window under your cursor, like Windows hover-to-focus.',
-            logoPreview: true
-        },
-        {
+            group: 'testing',
             title: 'Dockerized Playwright CI/CD Automation Framework',
             tech: 'Playwright, TypeScript, Docker, GitHub Actions, Allure Report, GitHub Pages',
             demo: 'https://github.com/jhrahman/dockerized-playwright-project',
@@ -54,6 +78,7 @@ const Activities = () => {
             graphicPreview: true
         },
         {
+            group: 'testing',
             title: 'Playwright API Testing',
             tech: 'Playwright, TypeScript, REST APIs, JSON, Restful Booker API',
             demo: 'https://github.com/jhrahman/playwright-api-testing',
@@ -63,6 +88,7 @@ const Activities = () => {
             graphicPreview: true
         },
         {
+            group: 'testing',
             title: 'PostgreSQL Database Testing',
             tech: 'PostgreSQL, SQL, psql, Data Validation, Referential Integrity, GitHub Actions, GitHub Pages',
             demo: 'https://github.com/jhrahman/postgresql-database-testing',
@@ -72,6 +98,7 @@ const Activities = () => {
             graphicPreview: true
         },
         {
+            group: 'testing',
             title: 'AI-Automated Testing for Peoplix',
             tech: 'Playwright MCP, Playwright Agents, Claude Code, RBAC, CRUD Testing',
             demo: 'https://github.com/jhrahman/peoplix-e2e-tests',
@@ -81,6 +108,7 @@ const Activities = () => {
             graphicPreview: true
         },
         {
+            group: 'testing',
             title: 'Playwright Page Object Model Framework',
             tech: 'Playwright, TypeScript, Page Object Model, E2E Testing',
             demo: 'https://github.com/jhrahman/playwright-page-object-model',
@@ -90,6 +118,7 @@ const Activities = () => {
             graphicPreview: true
         },
         {
+            group: 'apps',
             title: 'Applywise: AI Powered Job Match Platform',
             tech: 'AI, Client-Side Architecture, Privacy-First, Multi-Provider Fallback',
             demo: 'https://github.com/jhrahman/applywise',
@@ -99,6 +128,7 @@ const Activities = () => {
             logoPreview: true
         },
         {
+            group: 'apps',
             title: 'Peoplix: HR Management SaaS',
             tech: 'Next.js, TypeScript, Supabase, RBAC, Testability-First Design',
             demo: 'https://github.com/jhrahman/peoplix',
@@ -108,6 +138,7 @@ const Activities = () => {
             logoPreview: true
         },
         {
+            group: 'other',
             title: 'Basic e-commerce website',
             tech: 'HTML, CSS, JavaScript, Bootstrap',
             demo: 'https://jhrahman.github.io/laurels/',
@@ -115,6 +146,7 @@ const Activities = () => {
             description: 'Responsive e-commerce storefront built with Bootstrap, HTML, CSS, and vanilla JavaScript.'
         },
         {
+            group: 'other',
             title: 'CRUD Operation Web Application',
             tech: 'Google script, HTML, CSS, JavaScript',
             demo: 'https://jtv-pc.netlify.app/',
@@ -122,6 +154,7 @@ const Activities = () => {
             description: 'CRUD web app backed by Google Apps Script, with HTML, CSS, and JavaScript for the interface.'
         },
         {
+            group: 'other',
             title: 'Internal Office Network Topology',
             tech: 'DHCP, VLAN, VTP, InterVLAN Routing, IP Routing, Static Route, SSH, Switching, Standard ACL and Extended ACL',
             demo: 'https://drive.google.com/file/d/1u0W54EIry-97U9iHSsNJhHDFw84spU95/view?usp=sharing',
@@ -129,6 +162,7 @@ const Activities = () => {
             description: 'Enterprise network design with VLAN segmentation, InterVLAN routing, SSH, and ACL-based traffic control.'
         },
         {
+            group: 'apps',
             title: 'ShiftMate - Automated Team Roster',
             tech: 'HTML5, CSS3, JavaScript, Vanilla JS, GitHub Actions, Discord Webhook API, GitHub API',
             demo: 'https://jhrahman.github.io/shiftmate/',
@@ -137,15 +171,28 @@ const Activities = () => {
         }
     ];
 
+    // The filter lives in the URL, so a filtered view can be shared and survives Back.
+    const [searchParams, setSearchParams] = useSearchParams();
+    const activeGroup = groups.find((g) => g.id === searchParams.get('type'))?.id ?? null;
+    const shown = activeGroup ? projects.filter((p) => p.group === activeGroup) : projects;
+    const showGroup = (group: Group | null) => setSearchParams(group ? { type: group } : {}, { replace: true });
+    const closeRef = useRef<HTMLButtonElement>(null);
+
     useEffect(() => {
         if (!selectedProject) return;
+        // Move focus into the dialog, and give it back to the card on close.
+        const opener = document.activeElement as HTMLElement | null;
+        closeRef.current?.focus();
 
         const handleKeyDown = (e: KeyboardEvent) => {
             if (e.key === 'Escape') setSelectedProject(null);
         };
 
         document.addEventListener('keydown', handleKeyDown);
-        return () => document.removeEventListener('keydown', handleKeyDown);
+        return () => {
+            document.removeEventListener('keydown', handleKeyDown);
+            opener?.focus({ preventScroll: true });
+        };
     }, [selectedProject]);
 
     const containerVariants = {
@@ -153,17 +200,17 @@ const Activities = () => {
         visible: {
             opacity: 1,
             transition: {
-                staggerChildren: 0.2
+                staggerChildren: 0.05
             }
         }
     };
 
     const itemVariants = {
-        hidden: { y: 50, opacity: 0 },
+        hidden: { y: 20, opacity: 0 },
         visible: {
             y: 0,
             opacity: 1,
-            transition: { duration: 0.6, type: 'spring' }
+            transition: { duration: 0.4 }
         }
     };
 
@@ -185,15 +232,30 @@ const Activities = () => {
                     My Activities
                 </motion.h1>
 
+                <div className="project-filters" role="group" aria-label="Filter projects">
+                    {[{ id: null, label: 'All' }, ...groups].map((g) => (
+                        <button
+                            key={g.label}
+                            type="button"
+                            className="project-filter"
+                            aria-pressed={activeGroup === g.id}
+                            onClick={() => showGroup(g.id)}
+                        >
+                            {g.label}
+                            <span>{g.id ? projects.filter((p) => p.group === g.id).length : projects.length}</span>
+                        </button>
+                    ))}
+                </div>
+
                 <motion.div
                     className="projects-grid"
                     variants={containerVariants}
                     initial="hidden"
                     animate="visible"
                 >
-                    {projects.map((project, index) => (
+                    {shown.map((project) => (
                         <motion.div
-                            key={index}
+                            key={project.title}
                             className="project-card glass-effect"
                             variants={itemVariants}
                             whileHover={{ y: -10 }}
@@ -214,10 +276,11 @@ const Activities = () => {
                                 <img
                                     src={project.image}
                                     alt={project.title}
+                                    loading="lazy"
                                     className="project-image"
                                 />
                                 <div className="project-image-overlay">
-                                    <span className="view-icon">🔍</span>
+                                    <i className="fas fa-magnifying-glass-plus view-icon" aria-hidden="true"></i>
                                 </div>
                             </div>
 
@@ -238,6 +301,7 @@ const Activities = () => {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="project-demo-btn"
+                                    aria-label={`${(project.demoLabel ?? 'View Demo').replace(' →', '')}: ${project.title}`}
                                 >
                                     {project.demoLabel ?? 'View Demo →'}
                                 </a>
@@ -267,6 +331,7 @@ const Activities = () => {
                         onClick={(e) => e.stopPropagation()}
                     >
                         <button
+                            ref={closeRef}
                             className="image-modal-close"
                             onClick={() => setSelectedProject(null)}
                             aria-label="Close preview"

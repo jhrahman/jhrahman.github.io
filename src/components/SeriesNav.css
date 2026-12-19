@@ -11,7 +11,7 @@
 }
 
 .series-nav-heading i {
-    color: var(--accent-primary);
+    color: var(--accent-text);
 }
 
 .series-nav ul {
@@ -54,7 +54,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.03em;
-    color: var(--accent-primary);
+    color: var(--accent-text);
 }
 
 .series-nav-title {

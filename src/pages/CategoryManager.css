@@ -69,7 +69,7 @@
 
 .category-manager-row-actions button:hover:not(:disabled) {
     border-color: var(--accent-primary);
-    color: var(--accent-primary);
+    color: var(--accent-text);
 }
 
 .category-manager-row-actions .delete-btn-inline:hover:not(:disabled) {

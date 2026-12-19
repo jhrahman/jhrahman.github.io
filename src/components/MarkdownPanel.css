@@ -35,7 +35,7 @@
     font-weight: 600;
 }
 
-.md-link-btn:hover { color: var(--accent-primary); }
+.md-link-btn:hover { color: var(--accent-text); }
 
 .md-textarea {
     display: block;
@@ -192,7 +192,7 @@
     color: var(--text-secondary);
 }
 
-.md-detected { color: var(--accent-primary); }
+.md-detected { color: var(--accent-text); }
 
 /* .post-body caps its width to a reading measure and centres it; the preview pane should fill its column instead. */
 .md-preview.post-body {

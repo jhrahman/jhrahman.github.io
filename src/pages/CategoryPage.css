@@ -33,7 +33,7 @@
 }
 
 .edit-category-btn:hover {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     border-color: var(--accent-primary);
 }
 
@@ -82,7 +82,7 @@
     height: 44px;
     border-radius: 50%;
     background: rgba(var(--accent-primary-rgb), 0.12);
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-weight: 700;
     font-size: 1.05rem;
 }
@@ -120,7 +120,7 @@
 }
 
 .category-part-row:hover .category-part-arrow {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     transform: translateX(4px);
 }
 

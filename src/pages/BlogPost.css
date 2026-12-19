@@ -21,7 +21,7 @@
 }
 
 .back-to-blog:hover {
-    color: var(--accent-primary);
+    color: var(--accent-text);
 }
 
 
@@ -46,7 +46,7 @@
     padding: 0.35rem 0.9rem;
     border-radius: 999px;
     background: rgba(var(--accent-primary-rgb), 0.12);
-    color: var(--accent-primary);
+    color: var(--accent-text);
     text-decoration: none;
     font-size: 0.8rem;
     font-weight: 700;
@@ -121,7 +121,7 @@
 }
 
 .edit-post-btn:hover {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     border-color: var(--accent-primary);
 }
 
@@ -199,7 +199,7 @@
 
 .share-btn:hover {
     border-color: var(--accent-primary);
-    color: var(--accent-primary);
+    color: var(--accent-text);
 }
 
 .copy-link-btn {
@@ -220,7 +220,7 @@
 
 .copy-link-btn:hover {
     border-color: var(--accent-primary);
-    color: var(--accent-primary);
+    color: var(--accent-text);
 }
 
 .post-adjacent-nav {
@@ -295,7 +295,7 @@
 }
 
 .series-complete-card i:first-child {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     flex-shrink: 0;
 }
 
