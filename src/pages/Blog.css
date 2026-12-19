@@ -108,7 +108,7 @@
     align-items: center;
     justify-content: center;
     font-size: 3.5rem;
-    color: var(--accent-primary);
+    color: var(--accent-text);
     background: linear-gradient(135deg, rgba(var(--accent-primary-rgb), 0.12), rgba(var(--accent-primary-rgb), 0.03));
 }
 
@@ -128,7 +128,7 @@
     padding: 0.3rem 0.75rem;
     border-radius: 999px;
     background: rgba(var(--accent-primary-rgb), 0.14);
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -274,7 +274,7 @@
     padding: 0.4rem 0.5rem 0.4rem 0.9rem;
     border-radius: 999px;
     background: rgba(var(--accent-primary-rgb), 0.12);
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-size: 0.82rem;
     font-weight: 600;
 }
@@ -533,7 +533,7 @@
     align-items: center;
     justify-content: center;
     font-size: 2rem;
-    color: var(--accent-primary);
+    color: var(--accent-text);
     background: linear-gradient(135deg, rgba(var(--accent-primary-rgb), 0.12), rgba(var(--accent-primary-rgb), 0.03));
 }
 
@@ -595,7 +595,7 @@
     padding: 0.25rem 0.6rem;
     border-radius: 999px;
     background: rgba(var(--accent-primary-rgb), 0.1);
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-weight: 600;
 }
 
@@ -627,7 +627,7 @@
     padding: 0.15rem 0.55rem;
     border-radius: 999px;
     background: rgba(var(--accent-primary-rgb), 0.14);
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-size: 0.68rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -654,7 +654,7 @@
 }
 
 .blog-series-header .view-series-link {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     text-decoration: none;
     font-weight: 600;
     font-size: 0.9rem;
@@ -760,4 +760,47 @@
     .series-compact-row-meta {
         display: none;
     }
+}
+
+.blog-list-heading {
+    font-size: 1.4rem;
+    margin-bottom: 1.25rem;
+}
+
+.blog-result-count {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    color: var(--text-secondary);
+}
+
+.blog-result-count button {
+    border: 0;
+    background: none;
+    color: var(--accent-text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.blog-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.5rem;
+}
+
+.blog-more-btn {
+    padding: 0.8rem 1.8rem;
+    border-radius: 50px;
+    border: 1px solid var(--accent-primary);
+    background: none;
+    color: var(--accent-text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.blog-more-btn:hover {
+    background: rgba(var(--accent-primary-rgb), 0.12);
 }

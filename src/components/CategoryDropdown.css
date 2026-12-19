@@ -42,7 +42,7 @@
 }
 
 .category-dropdown-trigger i:first-child {
-    color: var(--accent-primary);
+    color: var(--accent-text);
 }
 
 .category-dropdown-caret {
@@ -93,7 +93,7 @@
 }
 
 .category-dropdown-option.selected {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-weight: 600;
 }
 

@@ -122,7 +122,7 @@
 
 .about-greeting {
     display: block;
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-weight: 700;
     font-size: 0.85rem;
     text-transform: uppercase;
@@ -131,9 +131,8 @@
 }
 
 .about-intro {
-    text-align: justify;
-    text-justify: inter-word;
-    hyphens: auto;
+    text-align: left;
+    text-wrap: pretty;
     font-size: 1.125rem;
     line-height: 1.8;
     color: var(--text-secondary);
@@ -146,75 +145,43 @@
 .section-title {
     font-size: clamp(1.75rem, 3vw, 2.5rem);
     margin-bottom: 2.5rem;
-    color: var(--accent-primary);
+    color: var(--accent-text);
 }
 
-/* Basic Info - Icon Grid Design */
+/* Basic Info - one panel, three facts per row */
 .basic-info-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-    max-width: 1000px;
-    margin: 0 auto;
-}
-
-.basic-info-card {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    padding: 1.5rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem 2rem;
+    padding: 1.5rem 1.75rem;
     border-radius: 16px;
-    border: 1px solid var(--border-color);
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
 }
 
-/* Six of these render at once (one per basic-info field) - stacking that
-   many backdrop-filter blur regions is expensive to recomposite on every
-   Lenis scroll frame, which is what was reading as stutter on this
-   card-heavy page. Same fix already applied to .post-card in Blog.css:
-   drop the blur, keep a solid surface that matches the same tone. */
-.basic-info-card.glass-effect {
+.basic-info-grid.glass-effect {
     background: var(--bg-secondary);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
 }
 
-.basic-info-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--accent-primary);
-    box-shadow: var(--shadow-md);
-    background: var(--bg-tertiary);
-}
-
-.info-icon-wrapper {
-    width: 50px;
-    height: 50px;
-    border-radius: 12px;
-    background: rgba(var(--accent-primary-rgb), 0.1);
+.basic-info-item {
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    color: var(--accent-primary);
-    transition: all 0.3s ease;
+    gap: 0.9rem;
 }
 
-.basic-info-card:hover .info-icon-wrapper {
-    background: var(--accent-gradient);
-    color: white;
-    transform: scale(1.1) rotate(5deg);
+.basic-info-item > i {
+    width: 1.25rem;
+    text-align: center;
+    color: var(--accent-text);
 }
 
 .info-content {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
 }
 
 .info-label {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     color: var(--text-tertiary);
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -222,7 +189,7 @@
 }
 
 .info-value {
-    font-size: 1.125rem;
+    font-size: 1rem;
     font-weight: 700;
     color: var(--text-primary);
 }
@@ -231,7 +198,7 @@
 .skills-categories {
     display: flex;
     flex-direction: column;
-    gap: 1.75rem;
+    gap: 1.1rem;
 }
 
 .skill-category {
@@ -239,7 +206,7 @@
     grid-template-columns: 220px 1fr;
     gap: 1.5rem;
     align-items: start;
-    padding-bottom: 1.75rem;
+    padding-bottom: 1.1rem;
     border-bottom: 1px solid var(--border-color);
 }
 
@@ -262,7 +229,7 @@
 }
 
 .skill-category-title i {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-size: 1rem;
     flex-shrink: 0;
 }
@@ -270,13 +237,13 @@
 .skill-chip-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 0.5rem;
 }
 
 .skill-chip {
     display: inline-block;
-    padding: 0.6rem 1rem;
-    border-radius: 10px;
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
     font-weight: 500;
     font-size: 0.9rem;
     /* Solid background instead of glass-effect's backdrop-filter: with 50+
@@ -423,7 +390,7 @@
 .timeline-period {
     display: inline-block;
     font-size: 0.875rem;
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-weight: 600;
     margin-bottom: 0.5rem;
 }
@@ -507,6 +474,63 @@
     box-shadow: 0 0 0 3px rgba(var(--accent-primary-rgb), 0.15);
 }
 
+/* Folded role details */
+.timeline-application-name .timeline-application-label {
+    margin-right: 0.6rem;
+}
+
+.timeline-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding: 0.35rem 0;
+    border: 0;
+    background: none;
+    color: var(--accent-text);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.timeline-toggle i {
+    font-size: 0.75rem;
+    transition: transform 0.25s ease;
+}
+
+.timeline-toggle[aria-expanded='true'] i {
+    transform: rotate(180deg);
+}
+
+.timeline-details {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+}
+
+.timeline-details > div {
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0.3s;
+}
+
+.timeline-details.open {
+    grid-template-rows: 1fr;
+}
+
+.timeline-details.open > div {
+    visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .timeline-toggle i,
+    .timeline-details,
+    .timeline-details > div {
+        transition: none;
+    }
+}
+
 /* Certifications */
 .cert-grid {
     display: grid;
@@ -515,7 +539,7 @@
 }
 
 .cert-card {
-    padding: 2rem;
+    padding: 1.25rem 1.5rem;
     border-radius: 16px;
     border: 1px solid var(--border-color);
     transition: all 0.3s ease;
@@ -538,29 +562,29 @@
 .cert-year {
     display: inline-block;
     font-size: 0.875rem;
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-weight: 600;
-    margin-bottom: 1rem;
-    padding: 0.25rem 0.75rem;
+    margin-bottom: 0.6rem;
+    padding: 0.15rem 0.65rem;
     background: rgba(var(--accent-primary-rgb), 0.1);
     border-radius: 20px;
     width: fit-content;
 }
 
 .cert-title {
-    font-size: 1.25rem;
-    margin-bottom: 0.5rem;
+    font-size: 1.05rem;
+    margin-bottom: 0.25rem;
     color: var(--text-primary);
 }
 
 .cert-issuer {
     color: var(--text-secondary);
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.75rem;
     flex-grow: 1;
 }
 
 .cert-link {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     text-decoration: none;
     font-weight: 600;
     display: inline-flex;
@@ -577,15 +601,6 @@
 @media (max-width: 768px) {
     .about-intro {
         text-align: left;
-    }
-
-    .basic-info-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-
-    .basic-info-card {
-        padding: 1.25rem;
     }
 
     .skills-categories {
@@ -632,5 +647,33 @@
     .timeline-responsibilities li {
         font-size: 0.88rem;
         padding-left: 1.25rem;
+    }
+}
+@media (max-width: 768px) {
+    .basic-info-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.1rem 0.75rem;
+        padding: 1.25rem;
+    }
+
+    .basic-info-item {
+        gap: 0.6rem;
+    }
+
+    .info-value {
+        font-size: 0.9rem;
+    }
+
+    .section {
+        margin-bottom: 3.5rem;
+    }
+
+    .section-title {
+        margin-bottom: 1.5rem;
+    }
+
+    .cert-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
     }
 }

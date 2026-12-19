@@ -62,7 +62,7 @@
 
 .post-body a,
 .editor-canvas a {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     text-decoration: underline;
     text-decoration-color: rgba(var(--accent-primary-rgb), 0.4);
     text-underline-offset: 2px;
@@ -159,7 +159,7 @@
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.02em;
-    color: var(--accent-primary);
+    color: var(--accent-text);
 }
 
 .post-body .code-block-lang i {
@@ -235,14 +235,14 @@
 
 .post-body .code-copy-btn:hover,
 .post-body .code-copy-btn:focus-visible {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     border-color: var(--accent-primary);
 }
 
 .post-body :not(pre)>code,
 .editor-canvas :not(pre)>code {
     background: rgba(var(--accent-primary-rgb), 0.1);
-    color: var(--accent-primary);
+    color: var(--accent-text);
     padding: 0.15em 0.4em;
     border-radius: 5px;
     font-family: var(--font-mono);

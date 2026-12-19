@@ -29,7 +29,7 @@
 }
 
 .toc a:hover {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     border-color: var(--accent-primary);
 }
 

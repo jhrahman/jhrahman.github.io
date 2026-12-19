@@ -13,7 +13,7 @@
        --text-primary while staying comfortably legible for long-form
        reading instead of feeling muted. */
     --text-secondary: #bcc2cc;
-    --text-tertiary: #6b7280;
+    --text-tertiary: #8b93a1;
     /* Accent Color - Ocean (base :root values; the actual default shown to
        visitors is Petrol Navy, applied via the [data-accent="petrol-navy"]
        override below - see getInitialAccent() in App.tsx) */
@@ -87,6 +87,18 @@
     --accent-primary: #4a6d99;
     --accent-secondary: #6c8fbd;
     --accent-primary-rgb: 74, 109, 153;
+}
+
+/* Accent used as text. On the near-black theme the darker accents (Petrol Navy
+   is the default) are hard to read, so text gets a lighter tint of the chosen
+   accent while fills and borders keep the original. */
+:root,
+[data-accent] {
+    --accent-text: color-mix(in srgb, var(--accent-secondary) 68%, white);
+}
+
+[data-theme="light"] {
+    --accent-text: var(--accent-primary);
 }
 
 [data-theme="light"] {
@@ -282,7 +294,7 @@ h3 {
 }
 
 .gradient-text {
-    background: var(--accent-gradient);
+    background: linear-gradient(135deg, var(--accent-text) 0%, var(--accent-secondary) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;

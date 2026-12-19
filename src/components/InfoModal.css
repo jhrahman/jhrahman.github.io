@@ -45,7 +45,7 @@
 
 .modal-close:hover {
     background: var(--bg-tertiary);
-    color: var(--accent-primary);
+    color: var(--accent-text);
     transform: rotate(90deg);
 }
 
@@ -59,7 +59,7 @@
 }
 
 .modal-title i {
-    color: var(--accent-primary);
+    color: var(--accent-text);
 }
 
 .info-row {
@@ -116,7 +116,7 @@
 
 .theme-segmented button.active {
     background: var(--bg-elevated);
-    color: var(--accent-primary);
+    color: var(--accent-text);
     box-shadow: var(--shadow-sm);
 }
 
@@ -297,7 +297,7 @@
 }
 
 .publish-link-btn {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     text-decoration: none;
     border: 1px solid var(--accent-primary);
     background: rgba(var(--accent-primary-rgb), 0.08);

@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { posts, allPostsIncludingDrafts, allTags } from '../data/posts';
@@ -45,6 +45,14 @@ const rowVariants = {
 
 const MotionLink = motion.create(Link);
 
+const PAGE_SIZE = 9;
+const SHOWN_KEY = 'blog_shown';
+
+// Most used tags first, so the useful filters are visible without scrolling.
+const tagsByUse = [...allTags].sort(
+    (a, b) => posts.filter((p) => p.tags.includes(b)).length - posts.filter((p) => p.tags.includes(a)).length
+);
+
 function formatDate(iso: string): string {
     return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 }
@@ -55,13 +63,29 @@ function FeedCard({ entry, isOwner }: { entry: FeedEntry; isOwner: boolean }) {
         : <CategoryCard category={entry.category} includeDrafts={isOwner} />;
 }
 
+function safeGetSession(key: string): string | null {
+    try { return sessionStorage.getItem(key); } catch { return null; }
+}
+
+function safeSetSession(key: string, value: string) {
+    try { sessionStorage.setItem(key, value); } catch { /* storage blocked */ }
+}
+
 function stripHtml(html: string): string {
     return html.replace(/<[^>]*>/g, ' ');
 }
 
 const Blog = () => {
     const { isOwner } = useAuth();
-    const { category: activeCategory, tag: activeTag, search, setCategory, setTag, setSearch, clearCategory, clearTag, clearAll } = useBlogFilters();
+    const { category: activeCategory, tag: activeTag, search, setCategory, setTag, setSearch, clearCategory, clearTag, clearAll, resetAll } = useBlogFilters();
+
+    // Remembered for the tab, so coming Back from a post keeps the same length of list.
+    const [shownCount, setShownCount] = useState(() => Number(safeGetSession(SHOWN_KEY)) || PAGE_SIZE);
+    const showMore = () => {
+        const next = shownCount + PAGE_SIZE;
+        setShownCount(next);
+        safeSetSession(SHOWN_KEY, String(next));
+    };
 
     useDocumentMeta('Blog', 'Notes on QA engineering, test automation, and building things.');
 
@@ -107,6 +131,9 @@ const Blog = () => {
     }, [feed, search, activeTag, isOwner]);
 
     const gridEntries = filtered.filter((entry) => hasFilters || !featuredKeys.has(entryKey(entry)));
+
+    const visibleEntries = hasFilters ? gridEntries : gridEntries.slice(0, shownCount);
+    const remaining = gridEntries.length - visibleEntries.length;
 
     const seriesParts = activeCategoryRecord ? partsOf(activeCategoryRecord.id, isOwner) : [];
     const seriesStats = activeCategoryRecord ? categoryStats(activeCategoryRecord.id, isOwner) : null;
@@ -158,7 +185,7 @@ const Blog = () => {
                         )}
                     </div>
 
-                    {allTags.length > 0 && (
+                    {tagsByUse.length > 0 && (
                         <TagSlider label="Filter by tag">
                             <button
                                 className={`blog-tag-chip ${activeTag === null ? 'active' : ''}`}
@@ -166,9 +193,10 @@ const Blog = () => {
                             >
                                 All
                             </button>
-                            {allTags.map((tag) => (
+                            {tagsByUse.map((tag) => (
                                 <button
                                     key={tag}
+                                    aria-pressed={activeTag === tag}
                                     className={`blog-tag-chip ${activeTag === tag ? 'active' : ''}`}
                                     onClick={() => setTag(activeTag === tag ? null : tag)}
                                 >
@@ -316,9 +344,17 @@ const Blog = () => {
                             </motion.div>
                         )}
 
+                        {hasFilters && gridEntries.length > 0 && (
+                            <p className="blog-result-count" role="status">
+                                {gridEntries.length} result{gridEntries.length === 1 ? '' : 's'}
+                                <button type="button" onClick={resetAll}>Reset</button>
+                            </p>
+                        )}
+                        {showFeatured && gridEntries.length > 0 && <h2 className="blog-list-heading">All posts</h2>}
+
                         {gridEntries.length > 0 ? (
                             <motion.div className="posts-grid" variants={containerVariants} initial="hidden" animate="visible">
-                                {gridEntries.map((entry) => (
+                                {visibleEntries.map((entry) => (
                                     <FeedCard key={entryKey(entry)} entry={entry} isOwner={isOwner} />
                                 ))}
                             </motion.div>
@@ -326,6 +362,19 @@ const Blog = () => {
                             <div className="blog-empty">
                                 <i className="fas fa-inbox" aria-hidden="true"></i>
                                 <p>{visiblePosts.length === 0 ? 'No posts yet. Check back soon.' : 'No posts match your search.'}</p>
+                                {hasFilters && (
+                                    <button type="button" className="blog-more-btn" onClick={resetAll}>
+                                        Show all posts
+                                    </button>
+                                )}
+                            </div>
+                        )}
+
+                        {remaining > 0 && (
+                            <div className="blog-more">
+                                <button type="button" className="blog-more-btn" onClick={showMore}>
+                                    Show more ({remaining} left)
+                                </button>
                             </div>
                         )}
                     </>

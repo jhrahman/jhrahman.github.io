@@ -42,7 +42,7 @@
 
 .toolbar-btn.active {
     background: rgba(var(--accent-primary-rgb), 0.15);
-    color: var(--accent-primary);
+    color: var(--accent-text);
 }
 
 .toolbar-btn:disabled {

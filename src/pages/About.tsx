@@ -32,6 +32,10 @@ const identityTags = [
 const About = () => {
     const [age, setAge] = useState(0);
     const [tagIndex, setTagIndex] = useState(0);
+    // The current role starts open; older ones stay folded to keep the page short.
+    const [openRoles, setOpenRoles] = useState<number[]>([0]);
+    const toggleRole = (index: number) =>
+        setOpenRoles((open) => (open.includes(index) ? open.filter((i) => i !== index) : [...open, index]));
 
     useEffect(() => {
         const birthDate = new Date('1998-01-13');
@@ -66,6 +70,11 @@ const About = () => {
             category: 'API & Performance Testing',
             icon: 'fa-plug',
             items: ['REST APIs', 'Postman', 'JMeter', 'k6']
+        },
+        {
+            category: 'Security Testing',
+            icon: 'fa-shield-halved',
+            items: ['OWASP ZAP', 'OWASP Top 10']
         },
         {
             category: 'Cross-Platform Testing',
@@ -362,7 +371,7 @@ const About = () => {
                             Hi, I&apos;m Jahid
                         </motion.span>
                         <motion.p className="about-intro" variants={heroTextItemVariants}>
-                            QA and Technical Support professional who crafts testing strategies that drive real business outcomes. Built automated regression suites that cut testing time from 5 days to 2 while reaching about 90% coverage, validated REST APIs to keep cloud-based SaaS releases reliable, and traced production issues to root cause using Datadog and AWS CloudWatch to protect uptime for end users. Comfortable testing across Web, Android, iOS, and TV platforms, with hands-on experience building Playwright automation frameworks wired into CI/CD pipelines with Docker.
+                            QA and Technical Support professional. Built automated regression suites that cut testing time from 5 days to 2 while reaching about 90% coverage, validated REST APIs to keep cloud-based SaaS releases reliable, and traced production issues to root cause using Datadog and AWS CloudWatch to protect uptime for end users. Comfortable testing across Web, Android, iOS, and TV platforms, with hands-on experience building Playwright automation frameworks wired into CI/CD pipelines with Docker.
                         </motion.p>
                     </motion.div>
                 </motion.div>
@@ -375,67 +384,50 @@ const About = () => {
                     animate="visible"
                 >
                     <motion.h2 variants={itemVariants} className="section-title">Basic Info</motion.h2>
-                    <motion.div className="basic-info-grid" variants={itemVariants}>
-                        <div className="basic-info-card glass-effect">
-                            <div className="info-icon-wrapper">
-                                <i className="fas fa-calendar-alt"></i>
-                            </div>
+                    <motion.dl className="basic-info-grid glass-effect" variants={itemVariants}>
+                        <div className="basic-info-item">
+                            <i className="fas fa-calendar-alt" aria-hidden="true"></i>
                             <div className="info-content">
-                                <span className="info-label">Birthdate</span>
-                                <span className="info-value">January 13, 1998</span>
+                                <dt className="info-label">Birthdate</dt>
+                                <dd className="info-value">January 13, 1998</dd>
                             </div>
                         </div>
-
-                        <div className="basic-info-card glass-effect">
-                            <div className="info-icon-wrapper">
-                                <i className="fas fa-hourglass-half"></i>
-                            </div>
+                        <div className="basic-info-item">
+                            <i className="fas fa-hourglass-half" aria-hidden="true"></i>
                             <div className="info-content">
-                                <span className="info-label">Age</span>
-                                <span className="info-value">{age} Years Old</span>
+                                <dt className="info-label">Age</dt>
+                                <dd className="info-value">{age} Years Old</dd>
                             </div>
                         </div>
-
-                        <div className="basic-info-card glass-effect">
-                            <div className="info-icon-wrapper">
-                                <i className="fas fa-user"></i>
-                            </div>
+                        <div className="basic-info-item">
+                            <i className="fas fa-user" aria-hidden="true"></i>
                             <div className="info-content">
-                                <span className="info-label">Gender</span>
-                                <span className="info-value">Male</span>
+                                <dt className="info-label">Gender</dt>
+                                <dd className="info-value">Male</dd>
                             </div>
                         </div>
-
-                        <div className="basic-info-card glass-effect">
-                            <div className="info-icon-wrapper">
-                                <i className="fas fa-flag"></i>
-                            </div>
+                        <div className="basic-info-item">
+                            <i className="fas fa-flag" aria-hidden="true"></i>
                             <div className="info-content">
-                                <span className="info-label">Nationality</span>
-                                <span className="info-value">Bangladeshi</span>
+                                <dt className="info-label">Nationality</dt>
+                                <dd className="info-value">Bangladeshi</dd>
                             </div>
                         </div>
-
-                        <div className="basic-info-card glass-effect">
-                            <div className="info-icon-wrapper">
-                                <i className="fas fa-map-marker-alt"></i>
-                            </div>
+                        <div className="basic-info-item">
+                            <i className="fas fa-map-marker-alt" aria-hidden="true"></i>
                             <div className="info-content">
-                                <span className="info-label">City</span>
-                                <span className="info-value">Dhaka</span>
+                                <dt className="info-label">City</dt>
+                                <dd className="info-value">Dhaka</dd>
                             </div>
                         </div>
-
-                        <div className="basic-info-card glass-effect">
-                            <div className="info-icon-wrapper">
-                                <i className="fas fa-globe-asia"></i>
-                            </div>
+                        <div className="basic-info-item">
+                            <i className="fas fa-globe-asia" aria-hidden="true"></i>
                             <div className="info-content">
-                                <span className="info-label">Country</span>
-                                <span className="info-value">Bangladesh</span>
+                                <dt className="info-label">Country</dt>
+                                <dd className="info-value">Bangladesh</dd>
                             </div>
                         </div>
-                    </motion.div>
+                    </motion.dl>
                 </motion.section>
 
                 {/* Skills */}
@@ -496,9 +488,6 @@ const About = () => {
                                 key={index}
                                 className="timeline-item glass-effect"
                                 variants={itemVariants}
-                                whileHover={{ x: 10 }}
-                                whileTap={{ x: 10, scale: 0.98 }}
-                                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                             >
                                 <div className="timeline-marker"></div>
                                 <div className="timeline-content">
@@ -506,27 +495,48 @@ const About = () => {
                                     <h3 className="timeline-title">{exp.title}</h3>
                                     <p className="timeline-company">{exp.company}</p>
                                     {exp.application && (
-                                        <div className="timeline-application">
+                                        <p className="timeline-application-name">
                                             <span className="timeline-application-label">{exp.application.label}</span>
-                                            <p className="timeline-application-name">{exp.application.name}</p>
-                                            <p className="timeline-application-desc">{exp.application.description}</p>
-                                        </div>
+                                            {exp.application.name}
+                                        </p>
                                     )}
-                                    <ul className="timeline-responsibilities">
-                                        {exp.responsibilities.map((point, i) => (
-                                            <li key={i}>{point}</li>
-                                        ))}
-                                    </ul>
-                                    {exp.sections?.map((section) => (
-                                        <div key={section.heading} className="timeline-subsection">
-                                            <h4 className="timeline-subheading">{section.heading}</h4>
+                                    <button
+                                        type="button"
+                                        className="timeline-toggle"
+                                        aria-expanded={openRoles.includes(index)}
+                                        aria-controls={`role-${index}`}
+                                        onClick={() => toggleRole(index)}
+                                    >
+                                        {openRoles.includes(index) ? 'Hide details' : 'Show details'}
+                                        <i className="fas fa-chevron-down" aria-hidden="true"></i>
+                                    </button>
+                                    <div
+                                        id={`role-${index}`}
+                                        className={`timeline-details${openRoles.includes(index) ? ' open' : ''}`}
+                                    >
+                                        <div>
+                                            {exp.application && (
+                                                <div className="timeline-application">
+                                                    <p className="timeline-application-desc">{exp.application.description}</p>
+                                                </div>
+                                            )}
                                             <ul className="timeline-responsibilities">
-                                                {section.points.map((point, i) => (
+                                                {exp.responsibilities.map((point, i) => (
                                                     <li key={i}>{point}</li>
                                                 ))}
                                             </ul>
+                                            {exp.sections?.map((section) => (
+                                                <div key={section.heading} className="timeline-subsection">
+                                                    <h4 className="timeline-subheading">{section.heading}</h4>
+                                                    <ul className="timeline-responsibilities">
+                                                        {section.points.map((point, i) => (
+                                                            <li key={i}>{point}</li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+                                            ))}
                                         </div>
-                                    ))}
+                                    </div>
                                 </div>
                             </motion.div>
                         ))}

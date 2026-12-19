@@ -395,7 +395,7 @@
 }
 
 .comment-action-btn:hover {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     background: var(--bg-secondary);
 }
 

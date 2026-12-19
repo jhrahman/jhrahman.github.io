@@ -56,7 +56,7 @@
 
 .nav-link:hover,
 .nav-link.active {
-    color: var(--accent-primary);
+    color: var(--accent-text);
 }
 
 .nav-link-underline {
@@ -93,7 +93,7 @@
 
 .icon-btn:hover {
     background: var(--bg-tertiary);
-    color: var(--accent-primary);
+    color: var(--accent-text);
     box-shadow: 0 0 15px rgba(var(--accent-primary-rgb), 0.3);
 }
 
@@ -184,7 +184,7 @@
 }
 
 .drawer-close-btn:hover {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     transform: rotate(90deg);
 }
 
@@ -206,7 +206,7 @@
 
 .mobile-nav-link:hover,
 .mobile-nav-link.active {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     padding-left: 10px;
 }
 
