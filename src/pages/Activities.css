@@ -4,7 +4,7 @@
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: 2rem;
     max-width: 1200px;
     margin: 0 auto;
@@ -295,10 +295,6 @@
 }
 
 @media (max-width: 768px) {
-    .projects-grid {
-        grid-template-columns: 1fr;
-    }
-
     .image-modal-content {
         max-width: 92vw;
         max-height: 85vh;
@@ -404,5 +400,14 @@
         gap: 0.4rem;
         padding: 0.55rem 0.5rem;
         font-size: 0.8rem;
+    }
+}
+
+/* One card per row on phones, so there is no row height to keep even: show the whole description. */
+@media (max-width: 640px) {
+    .project-description {
+        -webkit-line-clamp: unset;
+        line-clamp: unset;
+        overflow: visible;
     }
 }

@@ -29,6 +29,26 @@ const Activities = () => {
     const projects: Project[] = [
         {
             group: 'apps',
+            title: 'Expat: Windows Habits on macOS',
+            tech: 'Swift, macOS, Menu Bar App, Accessibility API, Universal Binary',
+            demo: 'https://github.com/jhrahman/expat',
+            demoLabel: 'View on GitHub →',
+            image: `${import.meta.env.BASE_URL}images/expat-logo.png`,
+            description: 'Windows habits on macOS: hover to focus, window snapping, a window switcher and more.',
+            logoPreview: true
+        },
+        {
+            group: 'apps',
+            title: 'CaptureDeck: Screenshots and Screen Recording',
+            tech: 'Swift, macOS, Screen Recording, OCR, Menu Bar App',
+            demo: 'https://github.com/jhrahman/CaptureDeck',
+            demoLabel: 'View on GitHub →',
+            image: `${import.meta.env.BASE_URL}images/capturedeck-logo.svg`,
+            description: 'Native macOS app for screenshots, screen recording and annotation, with OCR and redaction. No account, no analytics.',
+            logoPreview: true
+        },
+        {
+            group: 'apps',
             title: 'TokenBar: Claude & Codex Usage Tracker',
             tech: 'Swift, SwiftUI, macOS, Menu Bar App, Usage Analytics',
             demo: 'https://github.com/jhrahman/TokenBar',
@@ -45,16 +65,6 @@ const Activities = () => {
             demoLabel: 'View Demo →',
             image: `${import.meta.env.BASE_URL}images/neurvo-logo.svg`,
             description: 'Free, self-hosted Jira alternative for dev, QA, and DevOps teams, built on OpenProject.',
-            logoPreview: true
-        },
-        {
-            group: 'apps',
-            title: 'HoverFocus: Hover to Focus for macOS',
-            tech: 'Swift, macOS, Accessibility API, Menu Bar App, Apple Silicon',
-            demo: 'https://github.com/jhrahman/HoverFocus',
-            demoLabel: 'View on GitHub →',
-            image: `${import.meta.env.BASE_URL}images/hoverfocus-logo.png`,
-            description: 'Menu bar app that focuses the window under your cursor, like Windows hover-to-focus.',
             logoPreview: true
         },
         {
